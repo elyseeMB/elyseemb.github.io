@@ -51,9 +51,9 @@
   }
 </script>
 
-<div class="relative min-h-dvh w-full overflow-visible font-sans">
+<div class="relative w-full overflow-visible font-sans">
   <div
-    class="mx-auto flex min-h-dvh w-full max-w-[42rem] flex-col gap-[0.15rem] px-[0.9rem] py-[1rem]"
+    class="mx-auto flex w-full max-w-[42rem] flex-col gap-[0.15rem] px-[0.9rem] py-[1rem]"
   >
     <Bubble loadingLabel={copy.loading}>{copy.hello}</Bubble>
 
