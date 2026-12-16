@@ -314,7 +314,7 @@
   <div
     use:reveal
     class:flush
-    class="bubble-shell w-fit max-w-full text-[1rem] leading-[1.25] relative overflow-hidden bg-[var(--bubble-bg)] border-[1.5px] border-[#252525] px-[0.85rem] py-[0.5rem] magnetic"
+    class="bubble-shell w-fit max-w-full text-[1rem] leading-[1.25] relative overflow-hidden bg-[var(--bubble-bg)] ] px-[0.85rem] py-[0.5rem] magnetic"
   >
     {#if showDots}
       <DotsLoading label={loadingLabel} />

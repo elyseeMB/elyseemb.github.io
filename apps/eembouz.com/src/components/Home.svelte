@@ -53,7 +53,7 @@
 
 <div class="relative min-h-dvh w-full overflow-visible font-sans">
   <div
-    class="mx-auto flex min-h-dvh w-full max-w-[42rem] flex-col gap-[0.25rem] px-[0.9rem] py-[1rem]"
+    class="mx-auto flex min-h-dvh w-full max-w-[42rem] flex-col gap-[0.15rem] px-[0.9rem] py-[1rem]"
   >
     <Bubble loadingLabel={copy.loading}>{copy.hello}</Bubble>
 
@@ -128,18 +128,17 @@
 
     <Bubble loadingLabel={copy.loading}>{copy.signature}</Bubble>
 
-    <div class="pt-[0.6rem] text-[0.7rem] text-gray-1100">
+    <div class="pt-[0.6rem] text-[0.5rem] text-gray-1100">
       <label class="inline-flex items-center gap-[0.45rem]">
-        <span>{copy.languageLabel}</span>
         <select
           aria-label={copy.languageLabel}
-          class="rounded-[0.35rem] border border-[#252525] bg-[var(--bubble-bg)] px-[0.45rem] py-[0.25rem] text-[0.7rem] text-gray-1200 outline-none focus:ring-1 focus:ring-blue-1000"
+          class="rounded-[0.35rem] bg-[#0b1014] px-[0.45rem] py-[0.25rem] text-[0.4rem] text-gray-1200 outline-none focus:ring-1 focus:ring-blue-1000 [color-scheme:dark]"
           onchange={onLanguageChange}
           value={languages.find((l) => l.current)?.href ??
             (currentLocale === "fr" ? "/fr/" : "/")}
         >
           {#each languages as lang}
-            <option value={lang.href} selected={lang.current}>
+            <option class="bg-[#0b1014] text-gray-1200" value={lang.href} selected={lang.current}>
               {lang.label}
             </option>
           {/each}

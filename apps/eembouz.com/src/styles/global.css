@@ -93,7 +93,8 @@
 
   --rounded-bubble-base: 1.25rem;
   --rounded-bubble-low: 0.2rem;
-  --bubble-bg: #000;
+  /* --bubble-bg: #000; */
+  --bubble-bg: #252525;
   --pill-w: 3.4rem;
   --pill-h: 1.9rem;
 }

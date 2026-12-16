@@ -7,7 +7,7 @@ export const defaultLang = "en" as const;
 
 export const ui = {
   en: {
-    "seo.title": "Elysee Mboussa — Software Engineer",
+    "seo.title": "Elysee Mboussa | portfolio",
     "seo.description":
       "Software engineer. I build, code, and experiment on the web. Projects, writing, and contact.",
     "seo.siteType": "Portfolio",
