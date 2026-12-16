@@ -20,27 +20,46 @@ const seo = Astro.props;
   <head>
     <Seo {...seo} />
     <script is:inline>
-      document.documentElement.classList.add("js");
-      const applyTheme = () => {
-        let stored = null;
-        try {
-          stored = localStorage.getItem("theme");
-        } catch {}
-        const dark = stored
-          ? stored === "dark"
-          : window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.classList.toggle("dark", dark);
-        document.documentElement.style.colorScheme = dark ? "dark" : "light";
-      };
-      applyTheme();
-      document.addEventListener("astro:after-swap", applyTheme);
-      document.addEventListener("astro:after-swap", () => {
-        document.documentElement.classList.add("js");
-      });
+      (() => {
+        const root = document.documentElement;
+        const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+        const getStoredTheme = () => {
+          try {
+            return localStorage.getItem("theme");
+          } catch {
+            return null;
+          }
+        };
+
+        const applyTheme = () => {
+          root.classList.add("js");
+
+          const stored = getStoredTheme();
+          const dark = stored ? stored === "dark" : media.matches;
+
+          root.classList.toggle("dark", dark);
+          root.style.colorScheme = dark ? "dark" : "light";
+        };
+
+        applyTheme();
+
+        if (window.__themeListenerBound) {
+          return;
+        }
+        window.__themeListenerBound = true;
+
+        document.addEventListener("astro:after-swap", applyTheme);
+        media.addEventListener("change", () => {
+          if (!getStoredTheme()) {
+            applyTheme();
+          }
+        });
+      })();
     </script>
     <ClientRouter />
   </head>
-  <body class="m-0 bg-[#0b1014] text-gray-1200 font-sans antialiased">
+  <body class="m-0 min-h-dvh bg-[var(--page-bg)] text-[var(--page-fg)] font-sans antialiased">
     <slot />
   </body>
 </html>
