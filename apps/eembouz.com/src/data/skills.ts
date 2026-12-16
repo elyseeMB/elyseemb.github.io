@@ -1,4 +1,7 @@
-import type { Skill } from "../types/skills.ts";
+type Skill = {
+  name: string;
+  frameworks: Array<{ name: string; href: string; description: string }>;
+};
 
 export function getSkills(): Skill[] {
   return [

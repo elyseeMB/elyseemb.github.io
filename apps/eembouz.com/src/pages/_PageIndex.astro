@@ -1,38 +1,48 @@
 ---
-import Hero from "../components/Hero.astro";
-import type { CollectionEntry } from "astro:content";
-import Projects from "../components/Projets.astro";
 import Layout from "../layouts/Layout.astro";
-import Inspiration from "../components/Inspiration.astro";
-import Hobbies from "../components/Hobbies.astro";
-import Writings from "../components/Writings.astro";
-import { getCollection } from "astro:content";
-import { filterByLocale, resolveContentLocale } from "../i18n/utils.ts";
+import Home from "../components/Home.svelte";
+import { useTranslations, getLink, stripLocalePrefix } from "../i18n/utils.ts";
+import { languages as languageNames, defaultLang } from "../i18n/ui.ts";
 
-export type PropsProjet = CollectionEntry<"projects">;
-const filter = filterByLocale(resolveContentLocale(Astro.currentLocale));
-const writings = await getCollection(
-  "writings",
-  (entry) => entry.data.status === "online" && filter(entry),
-);
+const locale = Astro.currentLocale ?? defaultLang;
+const t = useTranslations(locale);
+const currentPath = stripLocalePrefix(Astro.url.pathname);
+
+const languages = Object.entries(languageNames).map(([code, label]) => ({
+  code,
+  label,
+  href: getLink(code, currentPath),
+  current: code === locale,
+}));
+
+const copy = {
+  hello: t("home.hello"),
+  name: t("home.name"),
+  bio: t("home.bio"),
+  projectsPrefix: t("home.projects.prefix"),
+  projectsAnd: t("home.projects.and"),
+  blogPrefix: t("home.blog.prefix"),
+  blogLink: t("home.blog.link"),
+  socialPrefix: t("home.social.prefix"),
+  socialAnd: t("home.social.and"),
+  contactPrefix: t("home.contact.prefix"),
+  signature: t("home.signature"),
+  languageLabel: t("home.languageLabel"),
+  loading: t("loading.aria"),
+  greeting: {
+    newYear: t("greeting.newYear"),
+    christmas: t("greeting.christmas"),
+    newYearsEve: t("greeting.newYearsEve"),
+    easter: t("greeting.easter"),
+    valentines: t("greeting.valentines"),
+    halloween: t("greeting.halloween"),
+    day: t("greeting.day"),
+    evening: t("greeting.evening"),
+    night: t("greeting.night"),
+  },
+};
 ---
 
-<Layout>
-  <div class="home">
-    <Hero />
-    <Projects />
-    {writings.length >= 1 && <Writings />}
-    <Inspiration />
-    <Hobbies />
-  </div>
+<Layout title={t("seo.title")} description={t("seo.description")}>
+  <Home client:load copy={copy} languages={languages} currentLocale={locale} />
 </Layout>
-
-<style is:global>
-  /* .home {
-    overflow: hidden;
-  } */
-
-  [data-h3-portfolio] {
-    text-transform: uppercase;
-  }
-</style>

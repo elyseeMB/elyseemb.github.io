@@ -1,23 +1,39 @@
 ---
+import { useTranslations, getLink, stripLocalePrefix } from "../i18n/utils.ts";
+import { defaultLang, languages } from "../i18n/ui.ts";
+
 interface Props {
   title?: string;
   description?: string;
   image?: string;
   url?: string;
   typeContent?: "website" | "article";
+  noindex?: boolean;
 }
 
+const locale = Astro.currentLocale ?? defaultLang;
+const t = useTranslations(locale);
+const currentPath = stripLocalePrefix(Astro.url.pathname);
+
 const {
-  title = "Emmanuelito elysee",
-  description = "As a software engineer, I design reliable and sustainable digital solutions. On my blog, I share my creative and technological journey.",
-  image = `${Astro.url.origin}/og-image.jpg`,
-  url = Astro.url,
+  title = t("seo.title"),
+  description = t("seo.description"),
+  image = `${Astro.url.origin}/hero_img.jpg`,
+  url = Astro.url.href,
   typeContent = "website",
+  noindex = false,
 } = Astro.props;
 
-const typeWebsite = "Portfolio";
-const name = "Elysee-Mboussa";
-const fullTitle = `${title} | ${typeWebsite}`;
+const typeWebsite = t("seo.siteType");
+const fullTitle = title === t("seo.title") ? title : `${title} | ${typeWebsite}`;
+const ogLocale = locale === "fr" ? "fr_FR" : "en_US";
+const alternateLinks = (Object.keys(languages) as Array<keyof typeof languages>).map(
+  (code) => ({
+    code,
+    href: new URL(getLink(code, currentPath), Astro.site ?? Astro.url).href,
+  }),
+);
+const xDefault = new URL(getLink(defaultLang, currentPath), Astro.site ?? Astro.url).href;
 ---
 
 <title>{fullTitle}</title>
@@ -26,54 +42,34 @@ const fullTitle = `${title} | ${typeWebsite}`;
 <meta name="description" content={description} />
 <link rel="canonical" href={url} />
 
-<link
-  rel="icon"
-  type="image/png"
-  href={`${Astro.url.origin}/favicon-512.png`}
-  sizes="512x512"
-/>
-<link
-  rel="icon"
-  type="image/svg+xml"
-  href={`${Astro.url.origin}/favicon.svg`}
-/>
-<link
-  rel="apple-touch-icon"
-  href={`${Astro.url.origin}/apple-touch-icon.png`}
-/>
+{alternateLinks.map((alt) => <link rel="alternate" hreflang={alt.code} href={alt.href} />)}
+<link rel="alternate" hreflang="x-default" href={xDefault} />
+
+<link rel="icon" type="image/png" href={`${Astro.url.origin}/favicon-512.png`} sizes="512x512" />
+<link rel="icon" type="image/svg+xml" href={`${Astro.url.origin}/favicon.svg`} />
+<link rel="apple-touch-icon" href={`${Astro.url.origin}/apple-touch-icon.png`} />
 <link rel="manifest" href={`${Astro.url.origin}/site.webmanifest`} />
 <link rel="sitemap" href={`${Astro.url.origin}/sitemap-index.xml`} />
-<link
-  rel="icon"
-  type="image/png"
-  href={`${Astro.url.origin}/favicon-96x96.png`}
-  sizes="96x96"
-/>
-<link
-  rel="apple-touch-icon"
-  sizes="180x180"
-  href={`${Astro.url.origin}/apple-touch-icon.png`}
-/>
-<meta name="theme-color" content="#1e1e1e" />
+<link rel="icon" type="image/png" href={`${Astro.url.origin}/favicon-96x96.png`} sizes="96x96" />
+<link rel="apple-touch-icon" sizes="180x180" href={`${Astro.url.origin}/apple-touch-icon.png`} />
+<meta name="theme-color" content="#0b1014" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-  href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+  href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
   rel="stylesheet"
 />
 
-<meta property="og:site_name" content={name} />
+<meta property="og:site_name" content="Elysee Mboussa" />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:type" content={typeContent} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={image} />
 <meta property="og:url" content={url} />
-<meta name="robots" content="index, follow" />
-<meta
-  name="google-site-verification"
-  content="hyeUNyeanb3BYVbCmMJKMIiXusraMSWPSCNMBn83Sk8"
-/>
+<meta property="og:locale" content={ogLocale} />
+<meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+<meta name="google-site-verification" content="hyeUNyeanb3BYVbCmMJKMIiXusraMSWPSCNMBn83Sk8" />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={fullTitle} />
@@ -81,31 +77,27 @@ const fullTitle = `${title} | ${typeWebsite}`;
 <meta name="twitter:image" content={image} />
 <meta name="twitter:site" content="@EmmanuelitoElysee" />
 
-<script is:inline type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Emmanuelito elysee",
-    "url": "https://eembouz.com/",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://eembouz.com/",
-      "query-input": "required name=search_term_string"
-    }
-  }
-</script>
+<script is:inline type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Emmanuelito Elysee",
+  url: "https://eembouz.com/",
+  inLanguage: locale,
+})} />
 
-<script is:inline type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Emmanuelito Elysee",
-    "url": "https://eembouz.com/",
-    "logo": "https://eembouz.com/favicon-512.png"
-  }
-</script>
+<script is:inline type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Elysee Mboussa",
+  url: "https://eembouz.com/",
+  sameAs: [
+    "https://github.com/elyseeMB",
+    "https://www.linkedin.com/in/%CE%BEmmanuelito-mboussa-49099932a",
+  ],
+})} />
 
 <script
+  is:inline
   defer
   src="https://analytics.eembouz.com/script.js"
   data-website-id="bb6c6f9f-d1d4-4f8d-9d19-3317795bb3dd"

@@ -1,0 +1,229 @@
+﻿@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  font-size: 1.125rem;
+  color-scheme: dark;
+
+  --gray-100: #111110;
+  --gray-200: #191918;
+  --gray-300: #222221;
+  --gray-400: #2a2a28;
+  --gray-500: #31312e;
+  --gray-600: #3b3a37;
+  --gray-700: #494844;
+  --gray-800: #62605b;
+  --gray-900: #6f6d66;
+  --gray-1000: #7c7b74;
+  --gray-1100: #b5b3ad;
+  --gray-1200: #fff;
+
+  --red-100: #191111;
+  --red-200: #201314;
+  --red-300: #3b1219;
+  --red-400: #500f1c;
+  --red-500: #611623;
+  --red-600: #72232d;
+  --red-700: #8c333a;
+  --red-800: #b54548;
+  --red-900: #e5484d;
+  --red-1000: #ec5d5e;
+  --red-1100: #ff9592;
+  --red-1200: #ffd1d9;
+  --green-100: #0e1511;
+  --green-200: #141a15;
+  --green-300: #1b2a1e;
+  --green-400: #1d3a24;
+  --green-500: #25482d;
+  --green-600: #2d5736;
+  --green-700: #366740;
+  --green-800: #3e7949;
+  --green-900: #46a758;
+  --green-1000: #53b365;
+  --green-1100: #71d083;
+  --green-1200: #c2f0c2;
+  --blue-100: #0d1520;
+  --blue-200: #111927;
+  --blue-300: #0d2847;
+  --blue-400: #003362;
+  --blue-500: #004074;
+  --blue-600: #104d87;
+  --blue-700: #205d9e;
+  --blue-800: #2870bd;
+  --blue-900: #0090ff;
+  --blue-1000: #3b9eff;
+  --blue-1100: #70b8ff;
+  --blue-1200: #c2e6ff;
+  --violet-100: #14121f;
+  --violet-200: #1b1525;
+  --violet-300: #291f43;
+  --violet-400: #33255b;
+  --violet-500: #3c2e69;
+  --violet-600: #473876;
+  --violet-700: #56468b;
+  --violet-800: #6958ad;
+  --violet-900: #6e56cf;
+  --violet-1000: #7d66d9;
+  --violet-1100: #baa7ff;
+  --violet-1200: #e2ddfe;
+  --yellow-100: #14120b;
+  --yellow-200: #1b180f;
+  --yellow-300: #2d2305;
+  --yellow-400: #362b00;
+  --yellow-500: #433500;
+  --yellow-600: #524202;
+  --yellow-700: #665417;
+  --yellow-800: #836a21;
+  --yellow-900: #ffe629;
+  --yellow-1000: #ffff57;
+  --yellow-1100: #f5e147;
+  --yellow-1200: #f6eeb4;
+
+  --foreground-100: #fff;
+  --foreground-200: #ededed;
+  --foreground-300: #bfbfbf;
+  --foreground-400: #8c8c8c;
+  --foreground-500: #737373;
+  --background-100: #171717;
+  --background-200: #212121;
+  --background-300: #4a4a4a;
+  --background-400: #6b6b6b;
+
+  --rounded-bubble-base: 1.25rem;
+  --rounded-bubble-low: 0.2rem;
+  --bubble-bg: #000;
+  --pill-w: 3.4rem;
+  --pill-h: 1.9rem;
+}
+
+@media (min-width: 600px) {
+  :root {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 900px) {
+  :root {
+    font-size: 1.75rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    font-size: 2rem;
+  }
+}
+
+@theme inline {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-gray-100: var(--gray-100);
+  --color-gray-200: var(--gray-200);
+  --color-gray-300: var(--gray-300);
+  --color-gray-400: var(--gray-400);
+  --color-gray-500: var(--gray-500);
+  --color-gray-600: var(--gray-600);
+  --color-gray-700: var(--gray-700);
+  --color-gray-800: var(--gray-800);
+  --color-gray-900: var(--gray-900);
+  --color-gray-1000: var(--gray-1000);
+  --color-gray-1100: var(--gray-1100);
+  --color-gray-1200: var(--gray-1200);
+
+  --color-red-100: var(--red-100);
+  --color-red-200: var(--red-200);
+  --color-red-300: var(--red-300);
+  --color-red-400: var(--red-400);
+  --color-red-500: var(--red-500);
+  --color-red-600: var(--red-600);
+  --color-red-700: var(--red-700);
+  --color-red-800: var(--red-800);
+  --color-red-900: var(--red-900);
+  --color-red-1000: var(--red-1000);
+  --color-red-1100: var(--red-1100);
+  --color-red-1200: var(--red-1200);
+
+  --color-green-100: var(--green-100);
+  --color-green-200: var(--green-200);
+  --color-green-300: var(--green-300);
+  --color-green-400: var(--green-400);
+  --color-green-500: var(--green-500);
+  --color-green-600: var(--green-600);
+  --color-green-700: var(--green-700);
+  --color-green-800: var(--green-800);
+  --color-green-900: var(--green-900);
+  --color-green-1000: var(--green-1000);
+  --color-green-1100: var(--green-1100);
+  --color-green-1200: var(--green-1200);
+
+  --color-blue-100: var(--blue-100);
+  --color-blue-200: var(--blue-200);
+  --color-blue-300: var(--blue-300);
+  --color-blue-400: var(--blue-400);
+  --color-blue-500: var(--blue-500);
+  --color-blue-600: var(--blue-600);
+  --color-blue-700: var(--blue-700);
+  --color-blue-800: var(--blue-800);
+  --color-blue-900: var(--blue-900);
+  --color-blue-1000: var(--blue-1000);
+  --color-blue-1100: var(--blue-1100);
+  --color-blue-1200: var(--blue-1200);
+
+  --color-violet-100: var(--violet-100);
+  --color-violet-200: var(--violet-200);
+  --color-violet-300: var(--violet-300);
+  --color-violet-400: var(--violet-400);
+  --color-violet-500: var(--violet-500);
+  --color-violet-600: var(--violet-600);
+  --color-violet-700: var(--violet-700);
+  --color-violet-800: var(--violet-800);
+  --color-violet-900: var(--violet-900);
+  --color-violet-1000: var(--violet-1000);
+  --color-violet-1100: var(--violet-1100);
+  --color-violet-1200: var(--violet-1200);
+
+  --color-yellow-100: var(--yellow-100);
+  --color-yellow-200: var(--yellow-200);
+  --color-yellow-300: var(--yellow-300);
+  --color-yellow-400: var(--yellow-400);
+  --color-yellow-500: var(--yellow-500);
+  --color-yellow-600: var(--yellow-600);
+  --color-yellow-700: var(--yellow-700);
+  --color-yellow-800: var(--yellow-800);
+  --color-yellow-900: var(--yellow-900);
+  --color-yellow-1000: var(--yellow-1000);
+  --color-yellow-1100: var(--yellow-1100);
+  --color-yellow-1200: var(--yellow-1200);
+
+  --color-foreground-100: var(--foreground-100);
+  --color-foreground-200: var(--foreground-200);
+  --color-foreground-300: var(--foreground-300);
+  --color-foreground-400: var(--foreground-400);
+  --color-foreground-500: var(--foreground-500);
+
+  --color-background-100: var(--background-100);
+  --color-background-200: var(--background-200);
+  --color-background-300: var(--background-300);
+  --color-background-400: var(--background-400);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  color: var(--gray-1200);
+}
+
+a {
+  color: inherit;
+}
+
+.bubble-text a {
+  color: #3b9eff;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}

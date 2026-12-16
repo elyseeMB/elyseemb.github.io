@@ -1,6 +1,6 @@
 import { defineConfig, passthroughImageService } from "astro/config";
 import sitemap from "@astrojs/sitemap";
-import preact from "@astrojs/preact";
+import svelte from "@astrojs/svelte";
 import markdoc from "@astrojs/markdoc";
 import mdx from "@astrojs/mdx";
 import { langs } from "./config.ts";
@@ -20,9 +20,6 @@ export default defineConfig({
   i18n: {
     locales: [...langs, "en"],
     defaultLocale: "en",
-    fallback: {
-      zh: "en",
-    },
   },
 
   image: {
@@ -37,17 +34,18 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         page !== "https://eembouz.com/404/" &&
-        page !== "https://eembouz.com/505/",
+        page !== "https://eembouz.com/505/" &&
+        page !== "https://eembouz.com/fr/404/" &&
+        page !== "https://eembouz.com/fr/505/",
       i18n: {
         defaultLocale: "en",
         locales: {
           fr: "fr-CA",
           en: "en-US",
-          zh: "zh-CN",
         },
       },
     }),
-    preact(),
+    svelte(),
   ],
 
   vite: {
