@@ -1,14 +1,18 @@
 ---
-import LayoutError from "../layouts/LayoutError.astro";
+import Layout from "../layouts/Layout.astro";
+import { useTranslations, getLink } from "../i18n/utils.ts";
+import { defaultLang } from "../i18n/ui.ts";
+
+const locale = Astro.currentLocale ?? defaultLang;
+const t = useTranslations(locale);
+const homeHref = getLink(locale, "/");
 ---
 
-<LayoutError>
-  <div class="grid place-items-center w-full h-screen">
-    <div class="flex flex-col gap-5">
-      <span>Page not found | 404</span>
-      <button>
-        <a data-link href="/">Back to home page</a>
-      </button>
+<Layout title={t("error.404")} noindex={true}>
+  <main class="grid min-h-dvh place-items-center px-[0.9rem]">
+    <div class="flex flex-col gap-5 text-center">
+      <span class="text-[1rem]">{t("error.404")}</span>
+      <a class="text-[0.8rem] underline text-[#3b9eff]" href={homeHref}>{t("error.backHome")}</a>
     </div>
-  </div>
-</LayoutError>
+  </main>
+</Layout>

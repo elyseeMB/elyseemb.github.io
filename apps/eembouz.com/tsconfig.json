@@ -1,16 +1,10 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "include": [
-    ".astro/types.d.ts",
-    "**/*",
-    "/src/libs"
-, "../blog.eembouz.com/src/data/blog/momo-api.mdx"  ],
-  "exclude": [
-    "dist"
-  ],
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist"],
   "compilerOptions": {
-    "jsxImportSource": "preact",
-    "strictNullChecks": true, // add if using `base` template
-    "allowJs": true // required, and included with all Astro templates
+    "strictNullChecks": true,
+    "allowJs": true,
+    "allowArbitraryExtensions": true
   }
 }

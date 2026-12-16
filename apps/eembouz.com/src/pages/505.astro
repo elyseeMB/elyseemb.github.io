@@ -1,19 +1,24 @@
 ---
-import LayoutError from "../layouts/LayoutError.astro";
+import Layout from "../layouts/Layout.astro";
+import { useTranslations, getLink } from "../i18n/utils.ts";
+import { defaultLang } from "../i18n/ui.ts";
 
 interface Props {
-  error: unknown;
+  error?: unknown;
 }
 
 const { error } = Astro.props;
+const locale = Astro.currentLocale ?? defaultLang;
+const t = useTranslations(locale);
+const homeHref = getLink(locale, "/");
+const message = error instanceof Error ? error.message : t("error.unknown");
 ---
 
-<LayoutError>
-  <div class="container">
-    <div class="wrapper">
-      <div>
-        {error instanceof Error ? error.message : "Unknown error"}<div></div>
-      </div>
+<Layout title={t("error.500")} noindex={true}>
+  <main class="grid min-h-dvh place-items-center px-[0.9rem]">
+    <div class="flex flex-col gap-5 text-center">
+      <span class="text-[1rem]">{message}</span>
+      <a class="text-[0.8rem] underline text-[#3b9eff]" href={homeHref}>{t("error.backHome")}</a>
     </div>
-  </div>
-</LayoutError>
+  </main>
+</Layout>

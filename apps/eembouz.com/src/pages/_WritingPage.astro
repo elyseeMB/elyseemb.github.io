@@ -2,8 +2,6 @@
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import Layout from "../layouts/Layout.astro";
-import MusicPlayer from "../components/MusicPlayer.tsx";
-import { useTranslations } from "../i18n/utils.ts";
 
 export type Props = {
   writing: CollectionEntry<"writings">;
@@ -11,88 +9,55 @@ export type Props = {
 
 const { writing } = Astro.props;
 const { Content } = await render(writing);
-
-const { title, pubDate, thumbnail, music } = writing.data;
-
+const { title, pubDate, thumbnail } = writing.data;
 const locale = Astro.currentLocale ?? "en";
-
-const t = useTranslations(locale);
-
-const seo = {
-  title,
-  typeContent: "article" as const,
-  image: thumbnail ? `${Astro.url.origin}${thumbnail}` : undefined,
-};
 ---
 
-<Layout {...seo}>
-  <section
-    data-markdown
-    class="w-full animate-blur-in animation-delay-300 pb-30"
-  >
-    <div class="grid grid-cols-1 gap-2 font-sans">
-      <h1 class="font-normal">{title}</h1>
-      <span class="text-sm text-[var(--color-secondary)]">
-        {
-          Intl.DateTimeFormat(locale, {
-            dayPeriod: "long",
+<Layout
+  title={title}
+  typeContent="article"
+  image={thumbnail ? `${Astro.url.origin}${thumbnail}` : undefined}
+>
+  <main class="mx-auto w-full max-w-[42rem] px-[0.9rem] py-[1.2rem] pb-[4rem]">
+    <a
+      href={locale === "fr" ? "/fr/" : "/"}
+      class="mb-[1.5rem] inline-block text-[0.75rem] text-[#3b9eff] underline"
+    >
+      {locale === "fr" ? "← Retour" : "← Back"}
+    </a>
 
+    <header class="mb-[1.5rem] grid gap-[0.35rem]">
+      <h1 class="m-0 text-[1.4rem] font-normal leading-[1.2] text-gray-1200">{title}</h1>
+      <time class="text-[0.7rem] text-gray-1000" datetime={pubDate.toISOString()}>
+        {
+          new Intl.DateTimeFormat(locale, {
             day: "numeric",
-            month: "short",
+            month: "long",
             year: "numeric",
           }).format(pubDate)
         }
-      </span>
-    </div>
+      </time>
+    </header>
 
-    {
-      music && (
-        <MusicPlayer
-          client:load
-          videoId={music}
-          playLabel={t("music.play")}
-          pauseLabel={t("music.pause")}
-        />
-      )
-    }
-
-    <div class="pt-10">
-      <div class="prose font-sans leading-relaxed!">
-        <Content />
-      </div>
-    </div>
-  </section>
+    <article class="prose prose-invert max-w-none text-[0.85rem] leading-[1.7]">
+      <Content />
+    </article>
+  </main>
 </Layout>
 
-<style>
-  .projects__title {
-    padding-bottom: 0.5rem;
+<style is:global>
+  .prose {
+    --tw-prose-body: #d6d6d2;
+    --tw-prose-headings: #ffffff;
+    --tw-prose-links: #3b9eff;
+    --tw-prose-bold: #ffffff;
+    --tw-prose-code: #ffffff;
+    --tw-prose-pre-bg: #111110;
+    --tw-prose-pre-code: #ededed;
+    --tw-prose-quotes: #b5b3ad;
+    --tw-prose-quote-borders: #3b3a37;
+    --tw-prose-hr: #3b3a37;
   }
-
-  .writings {
-    width: 100%;
-    height: 100%;
-    padding-bottom: 5rem;
-  }
-
-  .techo__name {
-    font-family: "Inter" !important;
-    font-weight: 100 !important;
-    padding-bottom: 1rem;
-  }
-
-  .frameworks .list {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    line-height: 1.6;
-  }
-
-  .frameworks .list li {
-    padding-bottom: 0.5rem;
-  }
-
-  .frameworks .list .framework__name {
-    color: var(--color-primary);
-  }
+  .prose a { text-decoration: underline; text-underline-offset: 0.15em; }
+  .prose pre { border: 1px solid #252525; border-radius: 0.5rem; }
 </style>

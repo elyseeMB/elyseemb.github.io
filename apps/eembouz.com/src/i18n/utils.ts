@@ -29,11 +29,8 @@ export function stripLocalePrefix(path: string) {
   return createStripLocalePrefix(path, langs, defaultLang);
 }
 
-const contentLocaleFallbacks: Record<string, string> = { zh: "en" };
-
 export function resolveContentLocale(locale: string | undefined) {
-  const current = locale ?? defaultLang;
-  return contentLocaleFallbacks[current] ?? current;
+  return locale ?? defaultLang;
 }
 
 export type TranslationKey = keyof (typeof ui)[typeof defaultLang];
