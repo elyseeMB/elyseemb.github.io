@@ -228,3 +228,8 @@ a {
   text-decoration: underline;
   text-underline-offset: 0.12em;
 }
+
+.js [data-bubble] .bubble-shell {
+  opacity: 0;
+}
+

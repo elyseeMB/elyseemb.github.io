@@ -20,6 +20,7 @@ const seo = Astro.props;
   <head>
     <Seo {...seo} />
     <script is:inline>
+      document.documentElement.classList.add("js");
       const applyTheme = () => {
         let stored = null;
         try {
@@ -33,10 +34,13 @@ const seo = Astro.props;
       };
       applyTheme();
       document.addEventListener("astro:after-swap", applyTheme);
+      document.addEventListener("astro:after-swap", () => {
+        document.documentElement.classList.add("js");
+      });
     </script>
     <ClientRouter />
   </head>
-  <body class="m-0 min-h-dvh bg-[#0b1014] text-gray-1200 font-sans antialiased">
+  <body class="m-0 bg-[#0b1014] text-gray-1200 font-sans antialiased">
     <slot />
   </body>
 </html>

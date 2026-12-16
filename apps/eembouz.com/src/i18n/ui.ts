@@ -42,7 +42,7 @@ export const ui = {
     "error.unknown": "Unknown error",
   },
   fr: {
-    "seo.title": "Elysee Mboussa — Ingénieur logiciel",
+    "seo.title": "Elysee Mboussa| portfolio",
     "seo.description":
       "Ingénieur logiciel. Je construis, code et expérimente sur le web. Projets, écrits et contact.",
     "seo.siteType": "Portfolio",
