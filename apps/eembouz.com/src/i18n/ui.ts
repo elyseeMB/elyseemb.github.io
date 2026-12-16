@@ -57,7 +57,7 @@ export const ui = {
     "home.blog.link": "blog",
     "home.social.prefix": "Retrouvez-moi sur",
     "home.social.and": "et",
-    "home.contact.prefix": "Ou directement par",
+    "home.contact.prefix": "Ou directement",
     "home.signature": "~ EE.",
     "home.languageLabel": "Langue",
 

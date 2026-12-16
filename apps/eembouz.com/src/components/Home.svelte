@@ -78,7 +78,7 @@
         target="_blank"
         rel="noopener noreferrer"
       >
-        Watch Movie
+        Watch
       </a>
     </Bubble>
 
@@ -125,25 +125,17 @@
     <Bubble loadingLabel={copy.loading}>
       <Greeting messages={copy.greeting} />
     </Bubble>
+    <Bubble loadingLabel={copy.loading}>
+      {#each languages as lang, i}
+        {#if i > 0}<span class="text-gray-1000"> / </span>{/if}
+        {#if lang.current}
+          <span>{lang.label}</span>
+        {:else}
+          <a href={lang.href} class="underline">{lang.label}</a>
+        {/if}
+      {/each}
+    </Bubble>
 
     <Bubble loadingLabel={copy.loading}>{copy.signature}</Bubble>
-
-    <div class="pt-[0.6rem] text-[0.5rem] text-gray-1100">
-      <label class="inline-flex items-center gap-[0.45rem]">
-        <select
-          aria-label={copy.languageLabel}
-          class="rounded-[0.35rem] bg-[#0b1014] px-[0.45rem] py-[0.25rem] text-[0.4rem] text-gray-1200 outline-none focus:ring-1 focus:ring-blue-1000 [color-scheme:dark]"
-          onchange={onLanguageChange}
-          value={languages.find((l) => l.current)?.href ??
-            (currentLocale === "fr" ? "/fr/" : "/")}
-        >
-          {#each languages as lang}
-            <option class="bg-[#0b1014] text-gray-1200" value={lang.href} selected={lang.current}>
-              {lang.label}
-            </option>
-          {/each}
-        </select>
-      </label>
-    </div>
   </div>
 </div>
