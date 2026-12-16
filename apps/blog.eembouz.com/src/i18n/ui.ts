@@ -3,13 +3,14 @@ export const languages = {
   en: "English",
 } as const;
 
-export const defaultLang = "fr";
+export const defaultLang = "en";
 
 export const ui = {
   fr: {
     "nav.lists": "Listes",
     "footer.about": "A propos",
     "footer.networks": "Réseaux",
+    "footer.home": "Accueil",
     "footer.stats": "Statistiques",
     "footer.contact": "Contact",
     "footer.getInTouch": "Entrer en contact",
@@ -28,6 +29,7 @@ export const ui = {
     "nav.lists": "Lists",
     "footer.about": "About",
     "footer.networks": "Networking",
+    "footer.home": "Home",
     "footer.stats": "Statistics",
     "footer.contact": "Contact",
     "footer.getInTouch": "Get in touch",

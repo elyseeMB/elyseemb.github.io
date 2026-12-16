@@ -4,13 +4,14 @@ export const languages = {
   zh: "中文",
 } as const;
 
-export const defaultLang = "fr";
+export const defaultLang = "en";
 
 export const ui = {
   fr: {
     "nav.blog": "Blog",
     "nav.contact": "contact",
     "footer.networks": "Réseaux",
+    "footer.home": "Accueil",
     "footer.stats": "Statistiques",
     "footer.contact": "Contact",
     "footer.getInTouch": "Entrer en contact",
@@ -22,16 +23,11 @@ export const ui = {
     "home.contact": "Contactez-moi !",
     "writings.title": "Writing",
     "projects.title": "Projects completed",
-    "projects.blogPortfolio.description": "Plateforme personnelle de partage technique",
-    "projects.markdownEditor.description": "Éditeur Markdown moderne et intuitif",
-    "projects.signingOfLife.description":
-      "Une citation chaque matin — un recueil de textes de philosophes, poètes et penseurs du monde entier",
-    "projects.urlShortener.description": "Raccourcisseur d'URL",
-    "projects.veille.description":
-      "Un espace de veille pour suivre et organiser les découvertes qui comptent",
     "inspirations.title": "My inspirations",
     "hobbies.title": "My Hobbies",
     "skills.title": "favorite tech",
+    "music.play": "Lecture",
+    "music.pause": "Pause",
     "skills.react.description": "Molière dans toute sa compréhension et inéluctable",
     "skills.svelte.description": "... le shakespeare des interfaces web",
     "skills.vue.description": "Le couteau suisse... polyvalence et harmonie",
@@ -51,6 +47,7 @@ export const ui = {
     "nav.blog": "Blog",
     "nav.contact": "Contact",
     "footer.networks": "Networking",
+    "footer.home": "Home",
     "footer.stats": "Stats",
     "footer.contact": "Contact",
     "footer.getInTouch": "Get in touch",
@@ -62,15 +59,11 @@ export const ui = {
     "home.contact": "Contact me!",
     "writings.title": "Writing",
     "projects.title": "Projects completed",
-    "projects.blogPortfolio.description": "Personal technical sharing platform",
-    "projects.markdownEditor.description": "A modern and intuitive Markdown editor",
-    "projects.signingOfLife.description":
-      "One quote every morning — a collection of texts from philosophers, poets, and thinkers around the world",
-    "projects.urlShortener.description": "URL shortener",
-    "projects.veille.description": "A space to track and organize discoveries that matter",
     "inspirations.title": "My inspirations",
     "hobbies.title": "My Hobbies",
     "skills.title": "favorite tech",
+    "music.play": "Play",
+    "music.pause": "Pause",
     "skills.react.description": "Molière in all his clarity and inevitability",
     "skills.svelte.description": "... the shakespeare of web interfaces",
     "skills.vue.description": "The Swiss Army knife... versatility and harmony",
@@ -90,6 +83,7 @@ export const ui = {
     "nav.blog": "博客",
     "nav.contact": "联系方式",
     "footer.networks": "网络",
+    "footer.home": "首页",
     "footer.stats": "统计",
     "footer.contact": "联系",
     "footer.getInTouch": "建立联系",
@@ -101,15 +95,11 @@ export const ui = {
     "home.contact": "联系我！",
     "writings.title": "Writing",
     "projects.title": "已完成项目",
-    "projects.blogPortfolio.description": "个人技术分享平台",
-    "projects.markdownEditor.description": "现代直观的 Markdown 编辑器",
-    "projects.signingOfLife.description":
-      "每日一句——汇集全球哲学家、诗人与思想家的文字精选",
-    "projects.urlShortener.description": "URL 缩短服务",
-    "projects.veille.description": "追踪与整理重要发现的资讯空间",
     "inspirations.title": "我的灵感来源",
     "hobbies.title": "我的爱好",
     "skills.title": "偏好技术",
+    "music.play": "播放",
+    "music.pause": "暂停",
     "skills.react.description": "莫里哀：通俗易懂，无可避免",
     "skills.svelte.description": "... Web 界面领域的莎士比亚",
     "skills.vue.description": "瑞士军刀... 万能且和谐",
