@@ -7,7 +7,7 @@ export const defaultLang = "en" as const;
 
 export const ui = {
   en: {
-    "seo.title": "Elysee Mboussa | portfolio",
+    "seo.title": "Elysee Mboussa :: portfolio",
     "seo.description":
       "Software engineer. I build, code, and experiment on the web. Projects, writing, and contact.",
     "seo.siteType": "Portfolio",
@@ -42,7 +42,7 @@ export const ui = {
     "error.unknown": "Unknown error",
   },
   fr: {
-    "seo.title": "Elysee Mboussa| portfolio",
+    "seo.title": "Elysee Mboussa :: portfolio",
     "seo.description":
       "Ingénieur logiciel. Je construis, code et expérimente sur le web. Projets, écrits et contact.",
     "seo.siteType": "Portfolio",
