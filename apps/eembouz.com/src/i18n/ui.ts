@@ -48,8 +48,8 @@ export const ui = {
     "seo.siteType": "Portfolio",
 
     "home.hello": "Bonjour 👋",
-    "home.name": "Je suis Elysée Mboussa, ingénieur logiciel 👨‍💻",
-    "home.bio": "Je construis, code et expérimente sur le web",
+    "home.name": "Elysée Mboussa, ingénieur logiciel 👨‍💻",
+    "home.bio": "Je construis et expérimente sur le web",
     "home.projects.prefix": "Quelques projets",
     "home.projects.and": "et",
     "home.blog.prefix": "J'écris sur différents sujets sur mon",
