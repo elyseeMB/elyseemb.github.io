@@ -7,14 +7,14 @@ export const defaultLang = "en" as const;
 
 export const ui = {
   en: {
-    "seo.title": "Elysee Mboussa :: portfolio",
+    "seo.title": "Elysée Mboussa :: portfolio",
     "seo.description":
       "Software engineer. I build, code, and experiment on the web. Projects, writing, and contact.",
     "seo.siteType": "Portfolio",
 
     "home.hello": "Hello 👋",
-    "home.name": "I'm Elysee Mboussa",
-    "home.bio": "Software engineer. I build, code, and experiment on the web",
+    "home.name": "I'm Elysée Mboussa, software engineer 👨‍💻",
+    "home.bio": "I build, code, and experiment on the web",
     "home.projects.prefix": "A few projects",
     "home.projects.and": "and",
     "home.blog.prefix": "I write about different topics on my",
@@ -42,15 +42,14 @@ export const ui = {
     "error.unknown": "Unknown error",
   },
   fr: {
-    "seo.title": "Elysee Mboussa :: portfolio",
+    "seo.title": "Elysée Mboussa :: portfolio",
     "seo.description":
       "Ingénieur logiciel. Je construis, code et expérimente sur le web. Projets, écrits et contact.",
     "seo.siteType": "Portfolio",
 
     "home.hello": "Bonjour 👋",
-    "home.name": "Je suis Elysee Mboussa",
-    "home.bio":
-      "Ingénieur logiciel. Je construis, code et expérimente sur le web",
+    "home.name": "Je suis Elysée Mboussa, ingénieur logiciel 👨‍💻",
+    "home.bio": "Je construis, code et expérimente sur le web",
     "home.projects.prefix": "Quelques projets",
     "home.projects.and": "et",
     "home.blog.prefix": "J'écris sur différents sujets sur mon",
@@ -67,8 +66,8 @@ export const ui = {
     "greeting.easter": "Joyeuses Pâques 🐣",
     "greeting.valentines": "Joyeuse Saint-Valentin 💌",
     "greeting.halloween": "Joyeux Halloween 🎃",
-    "greeting.day": "Passe une bonne journée",
-    "greeting.evening": "Passe une bonne soirée",
+    "greeting.day": "Passez une bonne journée",
+    "greeting.evening": "Passez une bonne soirée",
     "greeting.night": "Bonne nuit",
 
     "loading.aria": "Chargement",
