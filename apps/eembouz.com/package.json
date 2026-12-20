@@ -15,6 +15,7 @@
     "@astrojs/mdx": "^4.3.13",
     "@astrojs/sitemap": "^3.7.0",
     "@astrojs/svelte": "^7.2.5",
+    "@fontsource-variable/dm-sans": "^5.3.1",
     "@portfolio/i18n": "workspace:*",
     "animejs": "^5.0.0",
     "astro": "^5.17.1",

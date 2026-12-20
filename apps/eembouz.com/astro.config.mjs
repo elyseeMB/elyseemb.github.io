@@ -16,6 +16,10 @@ export default defineConfig({
   trailingSlash: "ignore",
   output: "static",
 
+  build: {
+    inlineStylesheets: "always",
+  },
+
   site: "https://eembouz.com/",
   i18n: {
     locales: [...langs, "en"],
