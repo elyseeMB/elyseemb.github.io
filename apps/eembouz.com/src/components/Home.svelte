@@ -3,6 +3,7 @@
   import Greeting from "./Greeting.svelte";
 
   type Copy = {
+    pageTitle: string;
     hello: string;
     name: string;
     bio: string;
@@ -47,6 +48,7 @@
   <div
     class="mx-auto flex w-full max-w-[42rem] flex-col gap-[0.15rem] px-[0.9rem] py-[1rem]"
   >
+    <h1 class="sr-only">{copy.pageTitle}</h1>
     <Bubble loadingLabel={copy.loading}>{@html copy.hello}</Bubble>
 
     <Bubble loadingLabel={copy.loading}>{@html copy.name}</Bubble>

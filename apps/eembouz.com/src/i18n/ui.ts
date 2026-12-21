@@ -12,6 +12,7 @@ export const ui = {
       "Software engineer. I build, code, and experiment on the web. Projects, writing, and contact.",
     "seo.siteType": "Portfolio",
 
+    "home.pageTitle": "Elysée Mboussa | Software Engineer",
     "home.hello": "Hello 👋",
     "home.name": "I'm Elysée Mboussa, software engineer 👨‍💻",
     "home.bio": "I build, code, and experiment on the web",
@@ -47,6 +48,7 @@ export const ui = {
       "Ingénieur logiciel. Je construis, code et expérimente sur le web. Projets, écrits et contact.",
     "seo.siteType": "Portfolio",
 
+    "home.pageTitle": "Elysée Mboussa | Ingénieur logiciel",
     "home.hello": "Bonjour 👋",
     "home.name": "Elysée Mboussa, ingénieur logiciel 👨‍💻",
     "home.bio": "Je construis et expérimente sur le web",
