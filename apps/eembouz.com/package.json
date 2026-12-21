@@ -18,9 +18,9 @@
     "@astrojs/svelte": "^7.2.5",
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@portfolio/i18n": "workspace:*",
-    "animejs": "^5.0.0",
+    "animejs": "^5.1.0",
     "astro": "^5.17.1",
-    "svelte": "^5.1.16"
+    "svelte": "^5.63.0"
   },
   "peerDependencies": {
     "@tailwindcss/typography": "^0.5.19",
@@ -28,9 +28,9 @@
     "tailwindcss": "^4.1.17"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.4",
+    "@astrojs/check": "^0.9.12",
     "sharp": "^0.35.6",
-    "typescript": "~5.8.3"
+    "typescript": "~5.9.3"
   },
   "packageManager": "pnpm@9.15.2+sha1.0ffb02f94047016ec7e088030337455b4c94bb34"
 }
