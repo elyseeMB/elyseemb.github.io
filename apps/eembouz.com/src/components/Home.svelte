@@ -39,25 +39,17 @@
   let {
     copy,
     languages,
-    currentLocale,
-  }: { copy: Copy; languages: LanguageOption[]; currentLocale: string } =
+  }: { copy: Copy; languages: LanguageOption[]; currentLocale?: string } =
     $props();
-
-  function onLanguageChange(event: Event) {
-    const target = event.currentTarget as HTMLSelectElement;
-    if (target.value) {
-      window.location.href = target.value;
-    }
-  }
 </script>
 
-<div class="relative w-full overflow-visible font-sans">
+<main class="relative w-full overflow-visible font-sans">
   <div
     class="mx-auto flex w-full max-w-[42rem] flex-col gap-[0.15rem] px-[0.9rem] py-[1rem]"
   >
-    <Bubble loadingLabel={copy.loading}>{copy.hello}</Bubble>
+    <Bubble loadingLabel={copy.loading}>{@html copy.hello}</Bubble>
 
-    <Bubble loadingLabel={copy.loading}>{copy.name}</Bubble>
+    <Bubble loadingLabel={copy.loading}>{@html copy.name}</Bubble>
 
     <Bubble loadingLabel={copy.loading}>{copy.bio}</Bubble>
 
@@ -126,16 +118,20 @@
       <Greeting messages={copy.greeting} />
     </Bubble>
     <Bubble loadingLabel={copy.loading}>
-      {#each languages as lang, i}
-        {#if i > 0}<span class="text-gray-1000"> / </span>{/if}
-        {#if lang.current}
-          <span>{lang.label}</span>
-        {:else}
-          <a href={lang.href} class="underline">{lang.label}</a>
-        {/if}
-      {/each}
+      <nav aria-label={copy.languageLabel} class="inline">
+        {#each languages as lang, i}
+          {#if i > 0}<span class="text-gray-1000" aria-hidden="true">
+              /
+            </span>{/if}
+          {#if lang.current}
+            <span aria-current="page">{lang.label}</span>
+          {:else}
+            <a href={lang.href} class="underline">{lang.label}</a>
+          {/if}
+        {/each}
+      </nav>
     </Bubble>
 
     <Bubble loadingLabel={copy.loading}>{copy.signature}</Bubble>
   </div>
-</div>
+</main>

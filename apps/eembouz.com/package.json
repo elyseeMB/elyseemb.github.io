@@ -8,13 +8,15 @@
     "check": "astro check",
     "clean": "node -e \"for(const p of ['dist','.astro'])require('node:fs').rmSync(p,{recursive:true,force:true})\"",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "generate-pixel-emoji": "node scripts/generate-pixel-emoji.mjs"
   },
   "dependencies": {
     "@astrojs/markdoc": "^0.15.10",
     "@astrojs/mdx": "^4.3.13",
     "@astrojs/sitemap": "^3.7.0",
     "@astrojs/svelte": "^7.2.5",
+    "@fontsource-variable/dm-sans": "^5.3.1",
     "@portfolio/i18n": "workspace:*",
     "animejs": "^5.0.0",
     "astro": "^5.17.1",
@@ -27,6 +29,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
+    "sharp": "^0.35.6",
     "typescript": "~5.8.3"
   },
   "packageManager": "pnpm@9.15.2+sha1.0ffb02f94047016ec7e088030337455b4c94bb34"

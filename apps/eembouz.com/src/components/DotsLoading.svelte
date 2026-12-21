@@ -8,7 +8,7 @@
   aria-label={label}
   role="status"
 >
-  <b class="inline-block h-[0.45rem] w-[0.45rem] rounded-full bg-current"></b>
-  <b class="inline-block h-[0.45rem] w-[0.45rem] rounded-full bg-current"></b>
-  <b class="inline-block h-[0.45rem] w-[0.45rem] rounded-full bg-current"></b>
+  <b aria-hidden="true" class="inline-block h-[0.45rem] w-[0.45rem] rounded-full bg-current"></b>
+  <b aria-hidden="true" class="inline-block h-[0.45rem] w-[0.45rem] rounded-full bg-current"></b>
+  <b aria-hidden="true" class="inline-block h-[0.45rem] w-[0.45rem] rounded-full bg-current"></b>
 </span>

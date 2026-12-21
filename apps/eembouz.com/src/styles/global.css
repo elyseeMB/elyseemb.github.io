@@ -1,4 +1,5 @@
-﻿@import "tailwindcss";
+﻿@import "@fontsource-variable/dm-sans";
+@import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -45,6 +46,7 @@
 
   --page-bg: #ffffff;
   --page-fg: #21201c;
+  --link-color: #0066cc;
   --rounded-bubble-base: 1.25rem;
   --rounded-bubble-low: 0.2rem;
   --bubble-bg: #f1f0ef;
@@ -95,6 +97,7 @@
 
   --page-bg: #0b1014;
   --page-fg: #ffffff;
+  --link-color: #3b9eff;
   /* --bubble-bg: #000; */
   --bubble-bg: #252525;
   --bubble-border: #252525;
@@ -119,7 +122,8 @@
 }
 
 @theme inline {
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    "DM Sans Variable", "DM Sans", ui-sans-serif, system-ui, sans-serif;
 
   --color-gray-100: var(--gray-100);
   --color-gray-200: var(--gray-200);
@@ -225,7 +229,7 @@ a {
 }
 
 .bubble-text a {
-  color: #3b9eff;
+  color: var(--link-color);
   text-decoration: underline;
   text-underline-offset: 0.12em;
 }
@@ -234,3 +238,17 @@ a {
   opacity: 0;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .js [data-bubble] .bubble-shell {
+    opacity: 1;
+  }
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
