@@ -47,9 +47,9 @@
   <div
     class="mx-auto flex w-full max-w-[42rem] flex-col gap-[0.15rem] px-[0.9rem] py-[1rem]"
   >
-    <Bubble loadingLabel={copy.loading}>{copy.hello}</Bubble>
+    <Bubble loadingLabel={copy.loading}>{@html copy.hello}</Bubble>
 
-    <Bubble loadingLabel={copy.loading}>{copy.name}</Bubble>
+    <Bubble loadingLabel={copy.loading}>{@html copy.name}</Bubble>
 
     <Bubble loadingLabel={copy.loading}>{copy.bio}</Bubble>
 
@@ -120,7 +120,9 @@
     <Bubble loadingLabel={copy.loading}>
       <nav aria-label={copy.languageLabel} class="inline">
         {#each languages as lang, i}
-          {#if i > 0}<span class="text-gray-1000" aria-hidden="true"> / </span>{/if}
+          {#if i > 0}<span class="text-gray-1000" aria-hidden="true">
+              /
+            </span>{/if}
           {#if lang.current}
             <span aria-current="page">{lang.label}</span>
           {:else}
