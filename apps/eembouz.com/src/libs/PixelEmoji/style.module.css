@@ -1,0 +1,134 @@
+/* @layer blocks */
+/*
+ * The art has 9 by 9 cells, and each cell must cover a whole number of
+ * screen pixels: if not, some cells are larger than others.
+ * The API: --pixel-emoji-size (the side of the drawing) and
+ * --pixel-emoji-margin-block (a length with a unit: 0px, not 0). The size can be relative to the text (1em):
+ * the drawing takes the nearest size that gives whole cells.
+ */
+.emoji {
+  /* The step of the size: 9px gives one more CSS pixel to each cell. */
+  --pixel-emoji-step: 9px;
+
+  display: inline-block;
+  width: var(--pixel-emoji-size, 27px);
+  height: var(--pixel-emoji-size, 27px);
+  /* The negative margins keep the drawing on the text and the line at its height. */
+  margin-block: var(--pixel-emoji-margin-block, -0.2em);
+}
+
+/* With 2 device pixels in a CSS pixel, a cell of 1.5px is 3 whole pixels. */
+@media (resolution >= 2dppx) {
+  .emoji {
+    --pixel-emoji-step: 4.5px;
+  }
+}
+
+/*
+ * A browser without round() keeps the size of the API. The drawing is never
+ * smaller than one step.
+ */
+@supports (width: round(nearest, 1em, 10px)) {
+  .emoji {
+    --pixel-emoji-side: max(
+      var(--pixel-emoji-step),
+      round(nearest, var(--pixel-emoji-size, 27px), var(--pixel-emoji-step))
+    );
+
+    width: var(--pixel-emoji-side);
+    height: var(--pixel-emoji-side);
+    /*
+     * A drawing that is larger than the size of the API goes up out of its
+     * box by the difference: the line of text keeps its height.
+     */
+    margin-block-start: calc(
+      var(--pixel-emoji-margin-block, -0.2em) +
+        min(0px, var(--pixel-emoji-size, 27px) - var(--pixel-emoji-side))
+    );
+  }
+}
+
+.emoji svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* The rim is one cell outside the box of the drawing. */
+  overflow: visible;
+}
+
+/*
+ * The rim (see rim.ts). Each path has its tone in OKLab (--l, --a, --b) and
+ * the colour of the art next to it (--al, --aa, --ab). A path shows only
+ * when that colour is near the colour of the ground: there the art has no
+ * edge without the rim. `l`, `a` and `b` are the ground (--surface-ground
+ * follows the ground and the scheme). The distance counts the hue and the
+ * chroma 1.5 times: a yellow face on a light page has an edge without a rim,
+ * and white eyes do not. The alpha goes from 1 at a distance of 0.14 to 0
+ * at 0.2.
+ * :where() keeps the first rule below the second one: a browser without
+ * relative colours shows no rim.
+ */
+:where(.emoji) [data-rim] {
+  fill: none;
+}
+
+@supports (color: oklab(from red l a b / calc(hypot(l, a) * 1))) {
+  .emoji [data-rim] {
+    fill: oklab(
+      from var(--surface-ground) var(--l) var(--a) var(--b) /
+        clamp(
+          0,
+          (0.2 - hypot(l - var(--al), (a - var(--aa)) * 1.5, (b - var(--ab)) * 1.5)) * 16.7,
+          1
+        )
+    );
+  }
+}
+
+/*
+ * A drawing in a line of text (see html.ts): it has the size of the text and
+ * sits a little below the baseline, as an emoji of the system font. The
+ * offset is a whole number of pixels: the rows of cells stay on the pixels
+ * of the screen.
+ */
+.inline {
+  --pixel-emoji-size: 1em;
+  --pixel-emoji-margin-block: 0px;
+
+  /* One cell on each side: the rims of two drawings do not overlap. */
+  margin-inline: 0.11em;
+  vertical-align: -0.14em;
+  vertical-align: round(nearest, -0.14em, 1px);
+}
+
+/* A trimmed drawing takes the width of its art, from the height and the viewBox. */
+.emoji[data-trim],
+.emoji[data-trim] svg {
+  width: auto;
+}
+
+/*
+ * The animated drawing: each fading cell goes down to a part of its colour
+ * and back, with its own time (inline in the markup). The animation runs
+ * only while the drawing is in the viewport (data-playing).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .emoji[data-playing] [data-fade] {
+    animation-name: fade;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes fade {
+  0%,
+  100% {
+    /* stylelint-disable-next-line datocms/text-roles -- A cell of a drawing, without text. */
+    opacity: 1;
+  }
+
+  50% {
+    /* stylelint-disable-next-line datocms/text-roles -- A cell of a drawing, without text. */
+    opacity: 0.5;
+  }
+}

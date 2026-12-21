@@ -122,7 +122,8 @@
 }
 
 @theme inline {
-  --font-sans: "DM Sans Variable", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    "DM Sans Variable", "DM Sans", ui-sans-serif, system-ui, sans-serif;
 
   --color-gray-100: var(--gray-100);
   --color-gray-200: var(--gray-200);
@@ -243,3 +244,11 @@ a {
   }
 }
 
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

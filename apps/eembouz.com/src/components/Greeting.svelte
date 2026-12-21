@@ -60,4 +60,4 @@
   const message = getGreeting();
 </script>
 
-{message}
+{@html message}
