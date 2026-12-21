@@ -57,7 +57,14 @@
     return messages.night;
   }
 
-  const message = getGreeting();
+  let message = $state('');
+
+  $effect(() => {
+    const update = () => (message = getGreeting());
+    update();
+    const id = setInterval(update, 60_000);
+    return () => clearInterval(id);
+  });
 </script>
 
 {@html message}
