@@ -52,8 +52,8 @@
     if (sameDay(date, easter) || sameDay(date, monday)) return messages.easter;
 
     const hours = date.getHours();
-    if (hours >= 5 && hours < 19) return messages.day;
-    if (hours >= 19 && hours < 22) return messages.evening;
+    if (hours >= 5 && hours < 18) return messages.day;
+    if (hours >= 19 && hours < 21) return messages.evening;
     return messages.night;
   }
 
