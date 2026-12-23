@@ -1,5 +1,5 @@
 <script>
-  import { getContext, onMount, tick } from "svelte";
+  import { getContext, tick } from "svelte";
   import { animate, createTimer, createTimeline, createScope } from "animejs";
   import DotsLoading from "./DotsLoading.svelte";
 
@@ -15,306 +15,302 @@
   const DOTS_OUT = 200;
   const GROW = 650;
   const BETWEEN = 500;
+  const ELASTIC = "outElastic(1, 1.5)";
 
   const isGrouped = getContext("bubble-group") === true;
-  let el;
-  let position = $state("single");
+
   let showDots = $state(false);
   let loading = $state(false);
 
-  function refreshPosition() {
-    if (!el) return;
-    const hasPrevBubble = !!el.previousElementSibling?.matches("[data-bubble]");
-    const hasNextBubble = !!el.nextElementSibling?.matches("[data-bubble]");
-    const isFirst = !hasPrevBubble;
-    const isLast = !hasNextBubble;
+  function reveal(node) {
+    const wrapper = node.closest("[data-bubble]");
+    const text = node.querySelector(".bubble-text");
+    const indicator = wrapper.querySelector("[data-indicator]");
+    const pill = readPillSize(node);
+    const scope = createScope({ root: node });
 
-    if (isFirst && isLast) position = "single";
-    else if (isFirst) position = "first";
-    else if (isLast) position = "last";
-    else position = "middle";
+    let cancelled = false;
+    let loops = [];
+
+    const wait = (duration, onComplete) =>
+      scope.add(() => {
+        createTimer({ duration: Math.max(duration, 1), onComplete });
+      });
+
+    const loadingDuration = (bubble) => {
+      const content = bubble.querySelector(".bubble-text")?.textContent ?? "";
+      const typing = content.trim().length * typingSpeed + 500;
+      return Math.max(typing, MIN_LOADING);
+    };
+
+    const startDelay = () => {
+      const bubbles = [...document.querySelectorAll("[data-bubble]")];
+      return bubbles
+        .slice(0, bubbles.indexOf(wrapper))
+        .reduce((total, b) => total + loadingDuration(b) + BETWEEN, 0);
+    };
+
+    async function showTyping() {
+      loading = true;
+      showDots = true;
+      await tick();
+      if (cancelled) return;
+
+      scope.add(() => {
+        scrollToBottomOf(wrapper);
+        enterPill();
+        pulseDots();
+      });
+    }
+
+    function enterPill() {
+      animate(node, {
+        opacity: { from: 0, to: 1, duration: 150, ease: "linear" },
+        width: ["0px", pill.width],
+        translateX: ["-2.5rem", "0rem"],
+        translateY: ["2.5rem", "0rem"],
+        duration: ENTRY,
+        ease: ELASTIC,
+        onComplete: breathe,
+      });
+    }
+
+    function breathe() {
+      if (!loading || cancelled) return;
+
+      scope.add(() => {
+        loops.push(
+          animate(node, {
+            scale: [1, 1.06],
+            duration: 650,
+            loop: true,
+            alternate: true,
+            ease: "inOutSine",
+          }),
+        );
+      });
+    }
+
+    function pulseDots() {
+      const dots = node.querySelectorAll(".bubble-loading b");
+      if (!dots.length) return;
+
+      loops.push(
+        animate(dots, {
+          translateY: [0, -4],
+          opacity: [0.4, 1],
+          duration: 320,
+          loop: true,
+          alternate: true,
+          ease: "inOutQuad",
+          delay: (_, i) => i * 110,
+        }),
+      );
+    }
+
+    function showMessage(size) {
+      loops.forEach((animation) => animation.pause());
+
+      scope.add(() => {
+        const timeline = createTimeline({ defaults: { ease: "outExpo" } });
+
+        hideDots(timeline);
+        timeline.call(() => {
+          loading = false;
+        }, 120);
+        growBubble(timeline, size);
+        revealText(timeline);
+        popIndicator(timeline);
+      });
+    }
+
+    function hideDots(timeline) {
+      const dots = node.querySelectorAll(".bubble-loading b");
+      if (!dots.length) {
+        showDots = false;
+        return;
+      }
+
+      timeline.add(
+        dots,
+        {
+          opacity: 0,
+          scale: 0,
+          duration: DOTS_OUT,
+          delay: (_, i) => i * 30,
+          ease: "inQuad",
+          onComplete: () => (showDots = false),
+        },
+        0,
+      );
+    }
+
+    function growBubble(timeline, size) {
+      timeline.add(
+        node,
+        {
+          width: [pill.width, size.width],
+          height: [pill.height, size.height],
+          scale: 1,
+          translateX: 0,
+          translateY: 0,
+          duration: GROW,
+          onComplete: releaseSizes,
+        },
+        120,
+      );
+    }
+
+    function revealText(timeline) {
+      if (!text) return;
+
+      timeline.add(
+        text,
+        {
+          opacity: [0, 1],
+          clipPath: [
+            "inset(-0.5em 100% -0.5em 0)",
+            "inset(-0.5em 0% -0.5em 0)",
+          ],
+          translateX: [-8, 0],
+          duration: GROW,
+          onComplete: () => {
+            text.style.opacity = "";
+            text.style.clipPath = "";
+            text.style.transform = "";
+          },
+        },
+        DOTS_OUT,
+      );
+    }
+
+    function popIndicator(timeline) {
+      if (!indicator) return;
+
+      timeline.add(
+        indicator,
+        {
+          opacity: [0, 1],
+          scale: [0, 1],
+          translateX: ["-2.5rem", "0rem"],
+          translateY: ["2.5rem", "0rem"],
+          duration: ENTRY,
+          ease: ELASTIC,
+        },
+        DOTS_OUT + 150,
+      );
+    }
+
+    function hide() {
+      node.style.opacity = "0";
+
+      if (text) {
+        text.style.opacity = "0";
+        text.style.clipPath = "inset(-0.5em 100% -0.5em 0)";
+      }
+      if (indicator) {
+        indicator.style.opacity = "0";
+        indicator.style.transform = "scale(0)";
+      }
+    }
+
+    function releaseSizes() {
+      node.style.width = "";
+      node.style.height = "";
+      wrapper.style.minHeight = "";
+      if (text) text.style.width = "";
+    }
+
+    function start() {
+      if (cancelled) return;
+
+      const rect = node.getBoundingClientRect();
+      const size = {
+        width: `${Math.ceil(rect.width)}px`,
+        height: `${Math.ceil(rect.height)}px`,
+      };
+
+      if (text) {
+        const textWidth = Math.ceil(text.getBoundingClientRect().width) + 1;
+        text.style.width = `${textWidth}px`;
+      }
+      wrapper.style.minHeight = size.height;
+      node.style.width = pill.width;
+      node.style.height = pill.height;
+
+      const typingTime = loadingDuration(wrapper);
+
+      wait(startDelay(), async () => {
+        await showTyping();
+        if (!cancelled) wait(typingTime, () => showMessage(size));
+      });
+    }
+
+    hide();
+    document.fonts.ready.then(start);
+
+    return () => {
+      cancelled = true;
+      scope.revert();
+      releaseSizes();
+    };
   }
 
-  const loadingFor = (len) => Math.max(len * typingSpeed + 500, MIN_LOADING);
+  function readPillSize(node) {
+    const styles = getComputedStyle(node);
+    const width = styles.getPropertyValue("--pill-w").trim() || "3.4rem";
+    const height = styles.getPropertyValue("--pill-h").trim() || "1.9rem";
+
+    node.style.setProperty("--pill-w", width);
+    node.style.setProperty("--pill-h", height);
+
+    return { width, height };
+  }
 
   function getScrollParent(node) {
-    let p = node.parentElement;
-    while (p) {
-      const { overflowY } = getComputedStyle(p);
-      if (/(auto|scroll)/.test(overflowY)) return p;
-      p = p.parentElement;
+    let parent = node.parentElement;
+
+    while (parent) {
+      const { overflowY } = getComputedStyle(parent);
+      if (/(auto|scroll)/.test(overflowY)) return parent;
+      parent = parent.parentElement;
     }
     return null;
   }
 
-  function reveal(node) {
-    const wrapper = node.closest("[data-bubble]");
-    const textEl = node.querySelector(".bubble-text");
-    const indicator = wrapper?.querySelector("[data-indicator]");
+  function scrollToBottomOf(element) {
+    const container = getScrollParent(element);
+    const viewBottom = container
+      ? container.getBoundingClientRect().bottom
+      : window.innerHeight;
+    const distance = element.getBoundingClientRect().bottom + 16 - viewBottom;
+    if (distance <= 0) return;
 
-    const styles = getComputedStyle(node);
-    const pillW = styles.getPropertyValue("--pill-w").trim() || "3.4rem";
-    const pillH = styles.getPropertyValue("--pill-h").trim() || "1.9rem";
+    const position = { y: container ? container.scrollTop : window.scrollY };
 
-    node.style.setProperty("--pill-w", pillW);
-    node.style.setProperty("--pill-h", pillH);
-
-    const ac = new AbortController();
-    const { signal } = ac;
-    const scope = createScope({ root: node });
-
-    const wait = (ms, fn) => {
-      let timer;
-      scope.add(() => {
-        timer = createTimer({ duration: Math.max(ms, 1), onComplete: fn });
-      });
-      return timer;
-    };
-
-    let pillAnim;
-    let loopAnim;
-    let dotsPulseAnim;
-    let scrollAnim;
-    let exitTl;
-
-    const scrollToBubble = () => {
-      const target = wrapper ?? node;
-      const container = getScrollParent(node);
-      const rect = target.getBoundingClientRect();
-      const margin = 16;
-      const viewBottom = container
-        ? container.getBoundingClientRect().bottom
-        : window.innerHeight;
-      const delta = rect.bottom + margin - viewBottom;
-      if (delta <= 0) return;
-
-      const start = container ? container.scrollTop : window.scrollY;
-      const proxy = { y: start };
-
-      scrollAnim = animate(proxy, {
-        y: start + delta,
-        duration: 750,
-        ease: "outQuad",
-        onUpdate: () => {
-          if (container) container.scrollTop = proxy.y;
-          else window.scrollTo(0, proxy.y);
-        },
-      });
-    };
-
-    node.style.opacity = "0";
-    if (textEl) {
-      textEl.style.opacity = "0";
-      textEl.style.clipPath = "inset(0 100% 0 0)";
-    }
-    if (indicator) {
-      indicator.style.opacity = "0";
-      indicator.style.transform = "scale(0)";
-    }
-
-    const lenOf = (b) =>
-      (b.querySelector(".bubble-text")?.textContent || "").trim().length;
-
-    const run = () => {
-      if (signal.aborted) return;
-
-      const bubbles = Array.from(document.querySelectorAll("[data-bubble]"));
-      const index = Math.max(0, bubbles.indexOf(wrapper));
-
-      const rect = node.getBoundingClientRect();
-      const targetW = `${Math.ceil(rect.width)}px`;
-      const targetH = `${Math.ceil(rect.height)}px`;
-      const textW = textEl
-        ? Math.ceil(textEl.getBoundingClientRect().width) + 1
-        : 0;
-      if (textEl) textEl.style.width = `${textW}px`;
-      if (wrapper) wrapper.style.minHeight = targetH;
-
-      const loadingDuration = loadingFor(lenOf(wrapper));
-
-      let startDelay = 0;
-      for (let i = 0; i < index; i++) {
-        startDelay += loadingFor(lenOf(bubbles[i])) + BETWEEN;
-      }
-
-      node.style.width = pillW;
-      node.style.height = pillH;
-
-      const startSequence = async () => {
-        showDots = true;
-        loading = true;
-        await tick();
-        if (signal.aborted) return;
-
-        scope.add(() => {
-          scrollToBubble();
-
-          pillAnim = animate(node, {
-            opacity: { from: 0, to: 1, duration: 150, ease: "linear" },
-            width: ["0px", pillW],
-            translateX: ["-2.5rem", "0rem"],
-            translateY: ["2.5rem", "0rem"],
-            duration: ENTRY,
-            ease: "outElastic(1, 1.5)",
-            onComplete: () => {
-              if (!loading || signal.aborted) return;
-              scope.add(() => {
-                loopAnim = animate(node, {
-                  scale: [1, 1.06],
-                  duration: 650,
-                  loop: true,
-                  alternate: true,
-                  ease: "inOutSine",
-                });
-              });
-            },
-          });
-
-          const dots = node.querySelectorAll(".bubble-loading b");
-          if (dots.length) {
-            dotsPulseAnim = animate(dots, {
-              translateY: [0, -4],
-              opacity: [0.4, 1],
-              duration: 320,
-              loop: true,
-              alternate: true,
-              ease: "inOutQuad",
-              delay: (_, i) => i * 110,
-            });
-          }
-        });
-
-        wait(loadingDuration, () => {
-          if (signal.aborted) return;
-
-          pillAnim?.pause();
-          loopAnim?.pause();
-          dotsPulseAnim?.pause();
-
-          const dotsNow = node.querySelectorAll(".bubble-loading b");
-
-          scope.add(() => {
-            exitTl = createTimeline({ defaults: { ease: "outExpo" } });
-
-            if (dotsNow.length) {
-              exitTl.add(
-                dotsNow,
-                {
-                  opacity: 0,
-                  scale: 0,
-                  duration: DOTS_OUT,
-                  delay: (_, i) => i * 30,
-                  ease: "inQuad",
-                  onComplete: () => {
-                    showDots = false;
-                  },
-                },
-                0,
-              );
-            } else {
-              showDots = false;
-            }
-
-            exitTl.call(() => {
-              loading = false;
-            }, 120);
-
-            exitTl.add(
-              node,
-              {
-                width: [pillW, targetW],
-                height: [pillH, targetH],
-                scale: 1,
-                translateX: 0,
-                translateY: 0,
-                duration: GROW,
-                onComplete: () => {
-                  node.style.width = "";
-                  node.style.height = "";
-                  if (textEl) textEl.style.width = "";
-                  if (wrapper) wrapper.style.minHeight = "";
-                },
-              },
-              120,
-            );
-
-            if (textEl) {
-              exitTl.add(
-                textEl,
-                {
-                  opacity: [0, 1],
-                  clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"],
-                  translateX: [-8, 0],
-                  duration: GROW,
-                  onComplete: () => {
-                    textEl.style.opacity = "";
-                    textEl.style.clipPath = "";
-                    textEl.style.transform = "";
-                  },
-                },
-                DOTS_OUT,
-              );
-            }
-
-            if (indicator) {
-              exitTl.add(
-                indicator,
-                {
-                  opacity: [0, 1],
-                  scale: [0, 1],
-                  translateX: ["-2.5rem", "0rem"],
-                  translateY: ["2.5rem", "0rem"],
-                  duration: ENTRY,
-                  ease: "outElastic(1, 1.5)",
-                },
-                DOTS_OUT + 150,
-              );
-            }
-          });
-        });
-      };
-
-      wait(startDelay, startSequence);
-    };
-
-    const init = async () => {
-      await document.fonts?.ready;
-      run();
-    };
-    init();
-
-    return {
-      destroy() {
-        ac.abort();
-        scope.revert();
-        if (textEl) textEl.style.width = "";
-        if (wrapper) wrapper.style.minHeight = "";
+    animate(position, {
+      y: position.y + distance,
+      duration: 750,
+      ease: "outQuad",
+      onUpdate: () => {
+        if (container) container.scrollTop = position.y;
+        else window.scrollTo(0, position.y);
       },
-    };
+    });
   }
-
-  onMount(() => {
-    refreshPosition();
-    const parent = el.parentElement;
-    if (!parent) return;
-    const observer = new MutationObserver(refreshPosition);
-    observer.observe(parent, { childList: true });
-    return () => observer.disconnect();
-  });
 </script>
 
 <div
-  bind:this={el}
   data-bubble
-  data-position={position}
   data-loading={loading ? "" : undefined}
-  class="bubble-wrap relative w-fit"
-  class:grouped={isGrouped}
+  class={["bubble-wrap relative w-fit", { grouped: isGrouped }]}
 >
   <div
-    use:reveal
-    class:flush
-    class="bubble-shell w-fit max-w-full text-[1rem] leading-[1.25] relative overflow-hidden bg-[var(--bubble-bg)] border-[1.5px] border-[var(--bubble-border)] px-[0.85rem] py-[0.5rem] magnetic"
+    {@attach reveal}
+    class={[
+      "bubble-shell w-fit max-w-full text-[1rem] leading-[1.25] relative overflow-hidden bg-[var(--bubble-bg)] border-[1.5px] border-[var(--bubble-border)] px-[0.85rem] py-[0.5rem] magnetic",
+      { flush },
+    ]}
   >
     {#if showDots}
       <DotsLoading label={loadingLabel} />
@@ -335,21 +331,20 @@
       border-bottom-left-radius 350ms ease;
   }
 
-  .bubble-wrap:not(.grouped)[data-position="last"] .bubble-shell {
-    border-bottom-left-radius: var(--rounded-bubble-low);
-  }
-
-  .bubble-wrap.grouped[data-position="first"] .bubble-shell {
-    border-bottom-left-radius: var(--rounded-bubble-low);
-  }
-
-  .bubble-wrap.grouped[data-position="middle"] .bubble-shell {
+  :global([data-bubble] + [data-bubble].grouped .bubble-shell) {
     border-top-left-radius: var(--rounded-bubble-low);
+  }
+
+  :global([data-bubble].grouped:has(+ [data-bubble]) .bubble-shell) {
     border-bottom-left-radius: var(--rounded-bubble-low);
   }
 
-  .bubble-wrap.grouped[data-position="last"] .bubble-shell {
-    border-top-left-radius: var(--rounded-bubble-low);
+  :global(
+    [data-bubble]
+      + [data-bubble]:not(.grouped):not(:has(+ [data-bubble]))
+      .bubble-shell
+  ) {
+    border-bottom-left-radius: var(--rounded-bubble-low);
   }
 
   .bubble-wrap[data-loading] .bubble-shell {
