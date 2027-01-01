@@ -24,7 +24,7 @@ export const ui = {
     "home.social.and": "and",
     "home.contact.prefix": "Or directly at",
     "home.signature": "~ EE.",
-    "home.languageLabel": "Language",
+    "home.switchLanguage": "Parlez-vous français ?",
 
     "greeting.newYear": "Happy New Year 🎊",
     "greeting.christmas": "Merry Christmas 🎄",
@@ -60,7 +60,7 @@ export const ui = {
     "home.social.and": "et",
     "home.contact.prefix": "Ou directement",
     "home.signature": "~ EE.",
-    "home.languageLabel": "Langue",
+    "home.switchLanguage": "Do you speak English?",
 
     "greeting.newYear": "Bonne année 🎊",
     "greeting.christmas": "Joyeux Noël 🎄",
