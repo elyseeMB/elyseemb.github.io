@@ -12,14 +12,14 @@
     "generate-pixel-emoji": "node scripts/generate-pixel-emoji.mjs"
   },
   "dependencies": {
-    "@astrojs/markdoc": "^0.15.10",
-    "@astrojs/mdx": "^4.3.13",
-    "@astrojs/sitemap": "^3.7.0",
+    "@astrojs/markdoc": "^0.15.11",
+    "@astrojs/mdx": "^4.3.14",
+    "@astrojs/sitemap": "^3.7.8",
     "@astrojs/svelte": "^7.2.5",
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@portfolio/i18n": "workspace:*",
     "animejs": "^5.0.0",
-    "astro": "^5.17.1",
+    "astro": "^5.18.2",
     "svelte": "^5.1.16"
   },
   "peerDependencies": {
