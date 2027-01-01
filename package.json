@@ -9,14 +9,14 @@
   },
   "packageManager": "pnpm@9.15.2+sha1.0ffb02f94047016ec7e088030337455b4c94bb34",
   "dependencies": {
-    "@tailwindcss/vite": "^4.1.18",
+    "@tailwindcss/vite": "^4.3.5",
     "clsx": "^2.1.1",
-    "tailwindcss": "^4.1.18",
+    "tailwindcss": "^4.3.5",
     "turbo": "^2.8.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
-    "@tailwindcss/typography": "^0.5.19",
+    "@tailwindcss/typography": "^0.5.20",
     "typescript": "~5.8.3"
   }
 }
